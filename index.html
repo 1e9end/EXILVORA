@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="EXILVORA GLOBAL — International Trading Company. Connect with Mohamad Nakach, Global Trading Director.">
+<link rel="icon" type="image/png" href="LOGO-TRANSPARENT.png">
+<title>EXILVORA GLOBAL | Digital Business Card</title>
+<style>
+:root {
+  --black: #141414;
+  --gold: #D8A741;
+  --light-gold: #FBEC94;
+  --metal: linear-gradient(90deg, #B3842F 0%, #D8A741 25%, #FBEC94 50%, #D8A741 75%, #B3842F 100%);
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 16px; min-height: 100vh; display: grid; place-items: center; background: var(--black); color: #E6D3A2; font-family: "Century Gothic", "Avenir Next", Arial, sans-serif; }
+.card { width: 100%; max-width: 420px; padding: 32px 25px 24px; text-align: center; background: #141414; border: 1px solid #78602f; border-radius: 8px; box-shadow: 0 15px 50px #0007; }
+.logo { display: block; width: 210px; max-width: 85%; height: auto; margin: 0 auto 26px; }
+.gold-text { color: var(--gold); }
+@supports (background-clip: text) or (-webkit-background-clip: text) { .gold-text { background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent; } }
+h1 { margin: 0 0 7px; font-size: clamp(22px, 6vw, 28px); font-weight: 700; letter-spacing: 1.8px; line-height: 1.25; }
+.role { margin: 0; color: #E6D3A2; font-size: 12px; letter-spacing: 1.8px; line-height: 1.6; text-transform: uppercase; }
+.rule { height: 1px; width: 70%; margin: 23px auto; background: var(--metal); opacity: .7; }
+.company { margin: 0 0 6px; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+.subtitle { margin: 0 0 24px; color: #E6D3A2; font-size: 13px; line-height: 1.6; }
+.links { display: grid; gap: 10px; }
+.link { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px; padding: 12px 16px; border: 1px solid transparent; border-radius: 5px; background: linear-gradient(#141414,#141414) padding-box, var(--metal) border-box; color: #E6D3A2; font-weight: 600; font-size: 14px; text-decoration: none; letter-spacing: .7px; transition: transform .2s, color .2s, background .2s; }
+.link.primary { background: var(--metal) border-box; color: #141414; }
+.link:hover, .link:focus-visible { background: var(--metal) border-box; color: #141414; transform: translateY(-2px); }
+.link:focus-visible { outline: 2px solid #FBEC94; outline-offset: 3px; }
+.link[hidden], .wechat-box[hidden] { display: none; }
+.wechat-box { margin-top: 22px; border: 1px solid #78602f; border-radius: 5px; padding: 18px; }
+.wechat-box h2 { font-size: 15px; letter-spacing: 2px; margin: 0 0 12px; }
+.wechat-box img {width: 190px;max-width: 100%;height: auto;background: transparent;padding: 0;border: none;border-radius: 0;display: block;margin: 0 auto;}
+.wechat-box p { font-size: 12px; margin: 10px 0 0; overflow-wrap: anywhere; }
+footer { margin-top: 24px; font-size: 11px; color: #BBAA85; letter-spacing: .8px; line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="LOGO-TRANSPARENT.png" alt="EXILVORA GLOBAL">
+  <h1 class="gold-text">MOHAMAD NAKACH</h1>
+  <p class="role">Global Trading Director</p>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="company gold-text">EXILVORA GLOBAL</p>
+  <p class="subtitle">International Trading Company</p>
+  <nav class="links" aria-label="Contact and social links">
+    <a class="link primary" href="tel:+8617322420887">Call Us</a>
+    <a class="link" href="mailto:exilvoraglobal@gmail.com">Email Us</a>
+    <a class="link" id="whatsapp" hidden target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="link" id="instagram" hidden target="_blank" rel="noopener noreferrer">Instagram</a>
+  </nav>
+  <section class="wechat-box" id="wechat" hidden>
+    <h2 class="gold-text">CONNECT ON WECHAT</h2>
+    <img id="wechat-image" alt="Scan the WeChat QR code">
+    <p id="wechat-id"></p>
+  </section>
+  <footer>EXILVORA GLOBAL<br>International Trading Company</footer>
+</main>
+
+<script>
+const settings = {
+  whatsapp: 'https://wa.me/8617322420887',
+  instagram: 'https://www.instagram.com/exilvora/',
+  wechatQR: './WECHAT-EXILVORA.png',
+  wechatID: 'Weixin_244200'
+};
+
+for (const key of ['whatsapp', 'instagram']) {
+  const link = document.getElementById(key);
+  
+  if (link && settings[key]?.trim()) {
+    link.href = settings[key];
+    link.hidden = false;
+  }
+}
+if (settings.wechatQR.trim()) {
+  document.getElementById('wechat-image').src =
+    settings.wechatQR;
+
+  document.getElementById('wechat-id').textContent =
+    settings.wechatID
+      ? 'WeChat ID: ' + settings.wechatID
+      : 'Scan to connect';
+
+  document.getElementById('wechat').hidden = false;
+}
+</script>
+
+</body>
+</html>
